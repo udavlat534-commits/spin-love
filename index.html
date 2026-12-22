@@ -1,0 +1,836 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101812">
+  <title>Spin Love — Shisha aylantir!</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101812;
+      --panel: #18251c;
+      --panel-light: #203126;
+      --green: #91e8a4;
+      --green-deep: #41965b;
+      --red: #ff657a;
+      --cream: #f6f1e7;
+      --muted: #9baa9d;
+      --line: rgba(215, 245, 220, .1);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      color: var(--cream);
+      background:
+        radial-gradient(ellipse at 50% 20%, rgba(58, 112, 70, .2), transparent 39%),
+        radial-gradient(ellipse at 50% 100%, rgba(39, 72, 48, .16), transparent 48%),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button { font: inherit; }
+    .launch-screen {
+      position: fixed;
+      z-index: 20;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      overflow-y: auto;
+      padding: max(28px, env(safe-area-inset-top)) 23px max(28px, env(safe-area-inset-bottom));
+      background:
+        radial-gradient(ellipse at 50% 30%, rgba(86, 165, 101, .26), transparent 43%),
+        radial-gradient(ellipse at 50% 100%, rgba(39, 72, 48, .16), transparent 48%),
+        var(--bg);
+      transition: opacity .32s ease, visibility .32s ease;
+    }
+    .launch-screen[hidden] { display: none; }
+    .launch-card { width: min(100%, 390px); text-align: center; }
+    .launch-brand { display: inline-flex; align-items: center; gap: 9px; color: var(--cream); font-size: 15px; font-weight: 850; letter-spacing: -.3px; }
+    .launch-brand-mark {
+      display: grid;
+      place-items: center;
+      width: 35px;
+      height: 35px;
+      border-radius: 12px;
+      color: var(--red);
+      background: rgba(255, 101, 122, .12);
+      font-size: 19px;
+    }
+    .launch-art {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 194px;
+      height: 194px;
+      margin: 18px auto 15px;
+      border: 1px solid rgba(145,232,164,.11);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(89,167,102,.14), rgba(89,167,102,.025) 65%, transparent 66%);
+    }
+    .launch-art::before, .launch-art::after {
+      content: "✦";
+      position: absolute;
+      color: var(--green);
+      font-size: 14px;
+    }
+    .launch-art::before { top: 28px; left: 18px; }
+    .launch-art::after { right: 16px; bottom: 36px; color: var(--red); }
+    .launch-bottle { width: 93px; height: 157px; filter: drop-shadow(0 13px 15px rgba(0,0,0,.4)) drop-shadow(0 0 16px rgba(75,180,99,.24)); }
+    .launch-kicker { color: var(--green); font-size: 10px; font-weight: 800; letter-spacing: 2.2px; text-transform: uppercase; }
+    .launch-card h1 { margin: 9px 0 0; font-size: clamp(32px, 9vw, 41px); line-height: 1.05; letter-spacing: -1.7px; }
+    .launch-copy { max-width: 290px; margin: 12px auto 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .launch-pills { display: flex; justify-content: center; gap: 7px; margin: 17px 0 21px; }
+    .launch-pill { padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; color: #c6d3c6; background: rgba(255,255,255,.035); font-size: 10px; }
+    .launch-button {
+      width: 100%;
+      min-height: 55px;
+      border: 0;
+      border-radius: 17px;
+      color: #15261a;
+      background: linear-gradient(110deg, #a3f0b2, #6fd28a);
+      box-shadow: 0 8px 24px rgba(80, 190, 108, .2), inset 0 1px rgba(255,255,255,.6);
+      font-size: 15px;
+      font-weight: 850;
+      cursor: pointer;
+    }
+    .launch-footnote { margin: 12px 0 0; color: #738175; font-size: 10px; }
+    body:not(.game-started) .app { visibility: hidden; }
+    .app {
+      width: min(100%, 470px);
+      min-height: var(--tg-viewport-height, 100vh);
+      min-height: var(--tg-viewport-height, 100dvh);
+      margin: 0 auto;
+      padding: max(18px, env(safe-area-inset-top)) 20px max(26px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar { display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; gap: 10px; align-items: center; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      color: var(--red);
+      background: rgba(255, 101, 122, .12);
+      font-size: 21px;
+    }
+    .brand-name { font-size: 16px; font-weight: 850; letter-spacing: -.5px; }
+    .brand-sub { margin-top: 2px; color: var(--muted); font-size: 10px; letter-spacing: 1.35px; text-transform: uppercase; }
+    .icon-button {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      color: var(--cream);
+      background: rgba(255,255,255,.035);
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    .room-card {
+      margin-top: 25px;
+      padding: 14px 15px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(24, 37, 28, .88);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .room-label { color: var(--muted); font-size: 10px; letter-spacing: 1.25px; text-transform: uppercase; }
+    .room-id { margin-top: 4px; font-size: 15px; font-weight: 750; letter-spacing: .8px; }
+    .room-right { display: flex; align-items: center; gap: 9px; }
+    .online { color: var(--green); font-size: 11px; font-weight: 650; }
+    .online::before {
+      content: "";
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      margin-right: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 9px rgba(145,232,164,.75);
+    }
+    .share-button {
+      padding: 8px 11px;
+      border: 1px solid rgba(145,232,164,.2);
+      border-radius: 11px;
+      color: var(--green);
+      background: rgba(145,232,164,.08);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .intro { margin-top: 26px; text-align: center; }
+    .eyebrow { color: var(--green); font-size: 10px; font-weight: 800; letter-spacing: 2.4px; text-transform: uppercase; }
+    h1 { margin: 7px 0 0; font-size: clamp(29px, 8vw, 37px); line-height: 1.08; letter-spacing: -1.7px; }
+    .intro p { margin: 9px 0 0; color: var(--muted); font-size: 13px; }
+
+    .stage {
+      position: relative;
+      display: grid;
+      place-items: center;
+      height: 270px;
+      margin: 3px 0 0;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .stage::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      left: 50%;
+      top: 52%;
+      width: 236px;
+      height: 236px;
+      transform: translate(-50%, -50%);
+      border: 1px solid rgba(145,232,164,.08);
+      border-radius: 50%;
+      box-shadow: 0 0 0 22px rgba(145,232,164,.018), 0 0 0 47px rgba(145,232,164,.012);
+    }
+    .sparkle { position: absolute; color: var(--green); opacity: .8; }
+    .sparkle.one { top: 42px; left: 20%; font-size: 15px; }
+    .sparkle.two { right: 18%; bottom: 55px; color: var(--red); font-size: 14px; }
+    .sparkle.three { top: 68px; right: 22%; color: #e8d596; font-size: 11px; }
+    .bottle-wrap {
+      width: 124px;
+      height: 230px;
+      transform: rotate(-16deg);
+      filter: drop-shadow(0 18px 22px rgba(0,0,0,.4)) drop-shadow(0 0 24px rgba(75,180,99,.17));
+      transition: transform 4.1s cubic-bezier(.11,.72,.16,1);
+    }
+    .bottle-wrap.spinning { transform: rotate(0deg); }
+    .bottle-wrap svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    .bottle-heart { animation: heartbeat 1.6s ease-in-out infinite; transform-origin: center; }
+    @keyframes heartbeat { 0%,100% { transform: scale(1); } 9% { transform: scale(1.13); } 18% { transform: scale(1); } 27% { transform: scale(1.08); } }
+    .spin-caption { position: absolute; bottom: 8px; color: #849589; font-size: 10px; letter-spacing: 1.4px; text-transform: uppercase; }
+
+    .turn-card {
+      padding: 13px 15px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(24, 37, 28, .72);
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      transition: border-color .2s, background .2s;
+    }
+    .turn-card.active { border-color: rgba(145,232,164,.35); background: rgba(35, 62, 42, .75); }
+    .turn-avatar {
+      display: grid;
+      place-items: center;
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #f8c7a6, #a9524e);
+      font-size: 19px;
+    }
+    .turn-copy { flex: 1; min-width: 0; }
+    .turn-title { color: var(--muted); font-size: 10px; }
+    .turn-name { margin-top: 3px; overflow: hidden; font-size: 13px; font-weight: 750; text-overflow: ellipsis; white-space: nowrap; }
+    .round { color: var(--green); font-size: 11px; font-weight: 700; }
+
+    .spin-button {
+      position: relative;
+      width: 100%;
+      min-height: 57px;
+      margin-top: 13px;
+      border: 0;
+      border-radius: 17px;
+      color: #15261a;
+      background: linear-gradient(110deg, #a3f0b2, #6fd28a);
+      box-shadow: 0 8px 24px rgba(80, 190, 108, .2), inset 0 1px rgba(255,255,255,.6);
+      font-size: 15px;
+      font-weight: 850;
+      cursor: pointer;
+      transition: transform .16s, filter .16s;
+    }
+    .spin-button:active, .primary:active, .secondary:active { transform: scale(.98); }
+    .spin-button:disabled { filter: grayscale(.4); opacity: .7; cursor: wait; }
+    .spin-button span { margin-right: 8px; font-size: 19px; vertical-align: -1px; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .room-actions { width: 100%; margin-top: 9px; }
+    .secondary {
+      min-height: 47px;
+      padding: 9px 7px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      color: var(--cream);
+      background: rgba(255,255,255,.045);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .16s, background .16s;
+    }
+    .secondary span { margin-right: 5px; font-size: 15px; vertical-align: -1px; }
+    .secondary.gift { color: #f3d996; border-color: rgba(243,217,150,.15); background: rgba(243,217,150,.06); }
+
+    .players-head { display: flex; align-items: center; justify-content: space-between; margin: 22px 1px 10px; }
+    .section-label { color: var(--muted); font-size: 10px; font-weight: 750; letter-spacing: 1.5px; text-transform: uppercase; }
+    .players-count { color: var(--green); font-size: 11px; font-weight: 700; }
+    .players { display: flex; gap: 10px; overflow-x: auto; padding: 1px 0 5px; scrollbar-width: none; }
+    .players::-webkit-scrollbar { display: none; }
+    .player {
+      position: relative;
+      flex: 0 0 61px;
+      text-align: center;
+      cursor: pointer;
+    }
+    .player-face {
+      display: grid;
+      place-items: center;
+      width: 49px;
+      height: 49px;
+      margin: auto;
+      border: 2px solid rgba(255,255,255,.12);
+      border-radius: 17px;
+      background: var(--avatar-bg, #546b50);
+      font-size: 23px;
+      transition: transform .2s, border-color .2s;
+    }
+    .player.selected .player-face { transform: translateY(-2px); border-color: var(--green); box-shadow: 0 0 0 3px rgba(145,232,164,.1); }
+    .player-name { display: block; margin-top: 6px; overflow: hidden; color: #cad3c9; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+    .host-tag { position: absolute; top: -4px; right: 3px; color: #f0d788; font-size: 11px; }
+    .add-player .player-face { border-style: dashed; color: var(--green); background: rgba(145,232,164,.06); font-size: 22px; }
+    .add-player .player-name { color: var(--green); }
+    .footer-note { margin: auto 0 0; padding-top: 20px; color: #6f7d71; font-size: 10px; text-align: center; }
+
+    .overlay {
+      position: fixed;
+      z-index: 5;
+      inset: 0;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px 14px max(16px, env(safe-area-inset-bottom));
+      background: rgba(4, 9, 5, .72);
+      backdrop-filter: blur(7px);
+    }
+    .overlay.open { display: flex; }
+    .modal {
+      width: min(100%, 440px);
+      padding: 23px 20px 20px;
+      border: 1px solid rgba(211,240,217,.12);
+      border-radius: 25px;
+      background: linear-gradient(145deg, #213329, #17241b 78%);
+      box-shadow: 0 20px 80px rgba(0,0,0,.4);
+      animation: rise .2s ease-out;
+    }
+    @keyframes rise { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+    .modal-top { display: flex; align-items: center; justify-content: space-between; }
+    .modal h2 { margin: 0; font-size: 19px; letter-spacing: -.5px; }
+    .close {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+    }
+    .modal-copy { margin: 9px 0 18px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .field-label { display: block; margin: 0 0 7px; color: #c5d0c4; font-size: 11px; font-weight: 700; }
+    .field {
+      width: 100%;
+      min-height: 48px;
+      margin-bottom: 13px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      outline: none;
+      color: var(--cream);
+      background: rgba(7,15,9,.35);
+      font: inherit;
+      font-size: 14px;
+    }
+    .field:focus { border-color: rgba(145,232,164,.55); }
+    .primary {
+      width: 100%;
+      min-height: 49px;
+      border: 0;
+      border-radius: 14px;
+      color: #15261a;
+      background: var(--green);
+      font-size: 13px;
+      font-weight: 850;
+      cursor: pointer;
+      transition: transform .16s;
+    }
+    .gift-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .gift-item {
+      min-height: 90px;
+      padding: 10px 6px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      color: var(--cream);
+      background: rgba(255,255,255,.04);
+      cursor: pointer;
+    }
+    .gift-item:active { border-color: var(--green); background: rgba(145,232,164,.1); }
+    .gift-emoji { display: block; margin-bottom: 6px; font-size: 27px; }
+    .gift-name { display: block; color: #dce5d8; font-size: 10px; font-weight: 700; }
+    .gift-cost { display: block; margin-top: 3px; color: #e9cd81; font-size: 10px; }
+    .question-card { margin: 15px 0; padding: 18px; border: 1px solid rgba(255,101,122,.17); border-radius: 17px; background: rgba(255,101,122,.07); text-align: center; }
+    .question-icon { color: var(--red); font-size: 23px; }
+    .question-text { margin-top: 9px; font-size: 17px; font-weight: 750; line-height: 1.4; }
+    .question-type { margin-top: 7px; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: 1.3px; }
+    .notice {
+      position: fixed;
+      z-index: 10;
+      right: 18px;
+      bottom: max(18px, env(safe-area-inset-bottom));
+      left: 18px;
+      width: fit-content;
+      max-width: 390px;
+      margin: auto;
+      padding: 11px 15px;
+      border: 1px solid rgba(145,232,164,.22);
+      border-radius: 13px;
+      color: #e8f4e8;
+      background: #24382a;
+      box-shadow: 0 8px 28px rgba(0,0,0,.3);
+      font-size: 12px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: .2s;
+    }
+    .notice.show { opacity: 1; transform: translateY(0); }
+
+    @media (min-width: 600px) {
+      body { display: grid; place-items: center; padding: 20px 0; }
+      .app { min-height: min(900px, calc(100dvh - 40px)); border: 1px solid rgba(220,245,222,.08); border-radius: 30px; background: rgba(16,24,18,.5); box-shadow: 0 30px 100px rgba(0,0,0,.24); }
+      .overlay { align-items: center; }
+    }
+    @media (max-height: 760px) {
+      .room-card { margin-top: 17px; }
+      .intro { margin-top: 18px; }
+      .stage { height: 235px; }
+      .bottle-wrap { height: 205px; }
+      .players-head { margin-top: 17px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <section class="launch-screen" id="launchScreen" aria-labelledby="welcomeTitle">
+    <div class="launch-card">
+      <div class="launch-brand"><span class="launch-brand-mark" aria-hidden="true">♥</span>spin love</div>
+      <div class="launch-art" aria-hidden="true">
+        <svg class="launch-bottle" viewBox="0 0 140 260">
+          <defs>
+            <linearGradient id="launchGlass" x1="0" x2="1" y1="0" y2=".6">
+              <stop stop-color="#297c46"/><stop offset=".27" stop-color="#75d486"/><stop offset=".62" stop-color="#42a95f"/><stop offset="1" stop-color="#175a35"/>
+            </linearGradient>
+            <linearGradient id="launchLabel" x1="0" x2="1" y1="0" y2="1">
+              <stop stop-color="#fff5e8"/><stop offset="1" stop-color="#e6d5bd"/>
+            </linearGradient>
+          </defs>
+          <path d="M56 19h28v33c0 11 8 15 18 23 10 8 15 18 15 34v98c0 18-11 30-28 30H51c-17 0-28-12-28-30v-98c0-16 5-26 15-34 10-8 18-12 18-23V19Z" fill="url(#launchGlass)" stroke="#a1edaa" stroke-opacity=".42" stroke-width="2"/>
+          <path d="M60 17h20v42H60z" fill="#55b870"/><path d="M57 11q0-5 5-5h16q5 0 5 5v12H57z" fill="#d9b976"/>
+          <path d="M34 99q0-7 8-7h56q8 0 8 7v46q0 7-8 7H42q-8 0-8-7z" fill="url(#launchLabel)"/>
+          <path d="M70 133c-3-3-13-9-13-16 0-7 9-9 13-3 4-6 13-4 13 3 0 7-10 13-13 16Z" fill="#e84f67"/>
+          <path d="M39 82c-5 9-7 19-7 33v79c0 17 7 28 17 32" fill="none" stroke="#c1f7c5" stroke-width="3" stroke-linecap="round" opacity=".34"/>
+        </svg>
+      </div>
+      <div class="launch-kicker">♥ do'stlar davrasi ♥</div>
+      <h1 id="welcomeTitle">Shishani aylantir!</h1>
+      <p class="launch-copy"><span id="welcomeName">Do'stlar</span> bilan kulgili savollar, kutilmagan tanlovlar va shirin sovg'alar vaqti.</p>
+      <div class="launch-pills"><span class="launch-pill">🎡 Tasodifiy tanlov</span><span class="launch-pill">💬 Savol va topshiriq</span></div>
+      <button class="launch-button" id="startButton">O'yinni boshlash <span aria-hidden="true">→</span></button>
+      <p class="launch-footnote">Do'stlaringizni taklif qiling va davrani boshlang 💚</p>
+    </div>
+  </section>
+
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">♥</div>
+        <div><div class="brand-name">spin love</div><div class="brand-sub">do'stlar davrasi</div></div>
+      </div>
+      <button class="icon-button" id="soundButton" aria-label="Tebranishni o'chirish" title="Tebranish">♫</button>
+    </header>
+
+    <section class="room-card" aria-label="O'yin xonasi">
+      <div><div class="room-label">Sizning xonangiz</div><div class="room-id" id="roomCode">LOVE-284</div></div>
+      <div class="room-right"><span class="online">Jonli</span><button class="share-button" id="shareButton">↗ Taklif</button></div>
+    </section>
+
+    <section class="intro">
+      <div class="eyebrow">♥ do'stlar bilan o'yna ♥</div>
+      <h1>Shishani aylantir!</h1>
+      <p>Kimga to'xtarkin? Hamma tayyormi?</p>
+    </section>
+
+    <section class="stage" aria-label="Aylanadigan yashil shisha">
+      <span class="sparkle one">✦</span><span class="sparkle two">♥</span><span class="sparkle three">✧</span>
+      <div class="bottle-wrap" id="bottle">
+        <svg viewBox="0 0 140 260" role="img" aria-label="Qizil yurakli yashil shisha">
+          <defs>
+            <linearGradient id="glass" x1="0" x2="1" y1="0" y2=".6">
+              <stop offset="0" stop-color="#297c46"/>
+              <stop offset=".23" stop-color="#75d486"/>
+              <stop offset=".42" stop-color="#42a95f"/>
+              <stop offset=".78" stop-color="#277c43"/>
+              <stop offset="1" stop-color="#175a35"/>
+            </linearGradient>
+            <linearGradient id="neck" x1="0" x2="1">
+              <stop stop-color="#338a4d"/><stop offset=".35" stop-color="#88e19a"/><stop offset="1" stop-color="#216a3d"/>
+            </linearGradient>
+            <linearGradient id="label" x1="0" x2="1" y1="0" y2="1">
+              <stop stop-color="#fff5e8"/><stop offset="1" stop-color="#e6d5bd"/>
+            </linearGradient>
+            <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+          </defs>
+          <ellipse cx="70" cy="248" rx="43" ry="7" fill="#060d08" opacity=".38" filter="url(#soft)"/>
+          <path d="M56 19h28v33c0 11 8 15 18 23 10 8 15 18 15 34v98c0 18-11 30-28 30H51c-17 0-28-12-28-30v-98c0-16 5-26 15-34 10-8 18-12 18-23V19Z" fill="url(#glass)" stroke="#a1edaa" stroke-opacity=".42" stroke-width="1.5"/>
+          <path d="M60 17h20v42H60z" rx="5" fill="url(#neck)" stroke="#b3f3ba" stroke-opacity=".38"/>
+          <path d="M57 11q0-5 5-5h16q5 0 5 5v12H57z" fill="#d9b976" stroke="#f4dc9c" stroke-width="1.5"/>
+          <path d="M60 7h20v4H60zM60 14h20v2H60z" fill="#f3dda2" opacity=".55"/>
+          <path d="M34 99q0-7 8-7h56q8 0 8 7v46q0 7-8 7H42q-8 0-8-7z" fill="url(#label)" opacity=".96"/>
+          <path d="M39 98h62v3H39zM39 143h62v2H39z" fill="#c6a378" opacity=".48"/>
+          <g class="bottle-heart" fill="#e84f67" transform="translate(0 0)">
+            <path d="M70 128c-3-3-13-9-13-16 0-7 9-9 13-3 4-6 13-4 13 3 0 7-10 13-13 16Z"/>
+          </g>
+          <path d="M39 82c-5 9-7 19-7 33v79c0 17 7 28 17 32" fill="none" stroke="#c1f7c5" stroke-width="3" stroke-linecap="round" opacity=".34"/>
+          <path d="M88 69q24 14 24 39v96q0 11-5 17" fill="none" stroke="#0f542d" stroke-width="4" stroke-linecap="round" opacity=".33"/>
+          <path d="M61 27v25M51 74q-8 6-10 14" fill="none" stroke="#d4ffd7" stroke-width="2" stroke-linecap="round" opacity=".22"/>
+        </svg>
+      </div>
+      <div class="spin-caption">omad kimga kulib boqarkin?</div>
+    </section>
+
+    <section class="turn-card" id="turnCard">
+      <div class="turn-avatar" id="turnAvatar">👩🏻</div>
+      <div class="turn-copy"><div class="turn-title">Shisha kimni tanladi?</div><div class="turn-name" id="turnName">Hali aylantirilmadi</div></div>
+      <div class="round" id="roundLabel">1-raund</div>
+    </section>
+
+    <button class="spin-button" id="spinButton"><span>⟳</span>Shishani aylantirish</button>
+    <div class="actions">
+      <button class="secondary" id="questionButton"><span>💬</span>Savol / Topshiriq</button>
+      <button class="secondary gift" id="giftButton"><span>🎁</span>Sovg'a yuborish</button>
+    </div>
+    <button class="secondary room-actions" id="roomsButton"><span>♧</span>Xona yaratish yoki qo'shilish</button>
+
+    <section aria-label="O'yinchilar">
+      <div class="players-head"><div class="section-label">O'yinchilar</div><div class="players-count" id="playersCount">4 / 8</div></div>
+      <div class="players" id="players"></div>
+    </section>
+    <p class="footer-note">Eng qiziqarli davra — do'stlar bilan 💚</p>
+  </main>
+
+  <div class="overlay" id="overlay" role="presentation">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-top"><h2 id="modalTitle"></h2><button class="close" id="closeModal" aria-label="Yopish">✕</button></div>
+      <div id="modalBody"></div>
+    </section>
+  </div>
+  <div class="notice" id="notice" role="status" aria-live="polite"></div>
+
+  <script src="https://telegram.org/js/telegram-web-app.js?62"></script>
+  <script>
+    (() => {
+      const telegram = window.Telegram?.WebApp;
+      const appElement = document.querySelector(".app");
+      const launchScreen = document.querySelector("#launchScreen");
+      const startButton = document.querySelector("#startButton");
+      const userFirstName = telegram?.initDataUnsafe?.user?.first_name;
+      if (userFirstName) document.querySelector("#welcomeName").textContent = `Salom, ${userFirstName}`;
+
+      if (telegram) {
+        telegram.ready();
+        if (typeof telegram.setHeaderColor === "function") telegram.setHeaderColor("#101812");
+        if (typeof telegram.setBackgroundColor === "function") telegram.setBackgroundColor("#101812");
+        const syncTelegramViewport = () => {
+          const height = telegram.viewportStableHeight || telegram.viewportHeight;
+          if (Number.isFinite(height) && height > 0) {
+            document.documentElement.style.setProperty("--tg-viewport-height", `${height}px`);
+          }
+        };
+        syncTelegramViewport();
+        telegram.onEvent?.("viewportChanged", syncTelegramViewport);
+      }
+
+      const avatarPool = [
+        { name: "Malika", emoji: "👩🏻", color: "linear-gradient(145deg,#f3c6ae,#bd6870)" },
+        { name: "Jasur", emoji: "🧑🏻", color: "linear-gradient(145deg,#f1cf9b,#9b6946)" },
+        { name: "Madina", emoji: "👩🏽", color: "linear-gradient(145deg,#efb99b,#8d526b)" },
+        { name: "Aziz", emoji: "👨🏻", color: "linear-gradient(145deg,#d9b18f,#536e76)" },
+        { name: "Diyora", emoji: "👩🏼", color: "linear-gradient(145deg,#f4cba9,#8064a0)" },
+        { name: "Bekzod", emoji: "👨🏽", color: "linear-gradient(145deg,#d4ad8e,#487b69)" },
+        { name: "Sevara", emoji: "👩🏻‍🦰", color: "linear-gradient(145deg,#f2c5a5,#c57850)" },
+        { name: "Sardor", emoji: "🧔🏻", color: "linear-gradient(145deg,#dbb893,#597780)" }
+      ];
+      const questions = [
+        ["💞", "Oxirgi marta kimga yashirincha tabassum qilding?", "samimiy savol"],
+        ["✨", "Davradagi kim bilan sayohatga chiqarding?", "qiziqarli savol"],
+        ["🎤", "Biror kishiga yoqimli kompliment ayt!", "kichik topshiriq"],
+        ["💌", "Birinchi muhabbating haqida bir gap ayt.", "samimiy savol"],
+        ["🕺", "10 soniya sevimli qo'shig'ingga raqsga tush!", "kichik topshiriq"],
+        ["🌹", "Bugun kim seni eng ko'p kuldirdi?", "qiziqarli savol"],
+        ["📸", "Davradagilarga eng kulgili selfingni ko'rsat.", "kichik topshiriq"],
+        ["💭", "Orzuingdagi uchrashuv qanday bo'lardi?", "samimiy savol"],
+        ["🥰", "Bir do'stingga nima uchun qadrli ekanini ayt.", "kichik topshiriq"],
+        ["🌙", "Eng unutilmas uchrashuvingni aytib ber.", "qiziqarli savol"]
+      ];
+      const gifts = [
+        { emoji: "🌹", name: "Atirgul", cost: "10 yurak" },
+        { emoji: "🍫", name: "Shirinlik", cost: "20 yurak" },
+        { emoji: "💌", name: "Sevgi maktubi", cost: "30 yurak" },
+        { emoji: "🧸", name: "Ayiqcha", cost: "50 yurak" },
+        { emoji: "💎", name: "Olmos yurak", cost: "100 yurak" },
+        { emoji: "🎆", name: "Mushakbozlik", cost: "75 yurak" }
+      ];
+      const $ = (selector) => document.querySelector(selector);
+      const playersNode = $("#players");
+      const bottle = $("#bottle");
+      const spinButton = $("#spinButton");
+      const overlay = $("#overlay");
+      const modalTitle = $("#modalTitle");
+      const modalBody = $("#modalBody");
+      let players = avatarPool.slice(0, 4).map((player, index) => ({ ...player, host: index === 0 }));
+      let round = 1;
+      let selectedPlayer = null;
+      let spinning = false;
+      let noticeTimer;
+      let soundOn = true;
+
+      function showLaunchScreen() {
+        document.body.classList.remove("game-started");
+        appElement.setAttribute("inert", "");
+        appElement.setAttribute("aria-hidden", "true");
+        launchScreen.hidden = false;
+        telegram?.BackButton?.hide();
+        if (telegram?.MainButton) {
+          telegram.MainButton.setText("O'yinni boshlash");
+          telegram.MainButton.show();
+        }
+      }
+
+      function startGame() {
+        if (document.body.classList.contains("game-started")) return;
+        document.body.classList.add("game-started");
+        appElement.removeAttribute("inert");
+        appElement.removeAttribute("aria-hidden");
+        launchScreen.hidden = true;
+        telegram?.MainButton?.hide();
+        telegram?.BackButton?.show();
+        telegram?.HapticFeedback?.impactOccurred("light");
+      }
+
+      function handleTelegramBack() {
+        if (overlay.classList.contains("open")) closeModal();
+        else showLaunchScreen();
+      }
+
+      function renderPlayers() {
+        playersNode.innerHTML = "";
+        players.forEach((player, index) => {
+          const item = document.createElement("button");
+          item.className = `player${selectedPlayer === index ? " selected" : ""}`;
+          item.type = "button";
+          item.setAttribute("aria-label", `${player.name}${player.host ? ", xona egasi" : ""}`);
+          item.innerHTML = `${player.host ? '<span class="host-tag" title="Xona egasi">♛</span>' : ""}<span class="player-face" style="--avatar-bg:${player.color}">${player.emoji}</span><span class="player-name">${player.name}</span>`;
+          item.addEventListener("click", () => {
+            selectedPlayer = index;
+            $("#turnAvatar").textContent = player.emoji;
+            $("#turnName").textContent = player.name;
+            $("#turnCard").classList.add("active");
+            renderPlayers();
+          });
+          playersNode.append(item);
+        });
+        if (players.length < 8) {
+          const add = document.createElement("button");
+          add.className = "player add-player";
+          add.type = "button";
+          add.setAttribute("aria-label", "O'yinchi qo'shish");
+          add.innerHTML = '<span class="player-face">+</span><span class="player-name">Qo\'shilish</span>';
+          add.addEventListener("click", () => openJoinModal());
+          playersNode.append(add);
+        }
+        $("#playersCount").textContent = `${players.length} / 8`;
+      }
+
+      function showNotice(message) {
+        const notice = $("#notice");
+        notice.textContent = message;
+        notice.classList.add("show");
+        clearTimeout(noticeTimer);
+        noticeTimer = setTimeout(() => notice.classList.remove("show"), 2600);
+      }
+
+      function openModal(title, html) {
+        modalTitle.textContent = title;
+        modalBody.innerHTML = html;
+        overlay.classList.add("open");
+        $("#closeModal").focus();
+      }
+      function closeModal() { overlay.classList.remove("open"); }
+      function playerSelectOptions() {
+        return players.map((player, index) => `<option value="${index}" ${selectedPlayer === index ? "selected" : ""}>${player.emoji} ${player.name}</option>`).join("");
+      }
+
+      function openJoinModal() {
+        if (players.length >= 8) { showNotice("Xona to'la — ko'pi bilan 8 kishi o'ynaydi."); return; }
+        openModal("Davraga qo'shilish", `
+          <p class="modal-copy">Ismingizni kiriting yoki xona kodini do'stingizdan so'rang.</p>
+          <label class="field-label" for="joinName">Ismingiz</label>
+          <input class="field" id="joinName" maxlength="16" placeholder="Masalan, Laylo" autocomplete="given-name">
+          <label class="field-label" for="joinCode">Xona kodi</label>
+          <input class="field" id="joinCode" maxlength="12" value="${$("#roomCode").textContent}" placeholder="LOVE-284" autocapitalize="characters">
+          <button class="primary" id="joinConfirm">O'yinga qo'shilish</button>`);
+        $("#joinConfirm").addEventListener("click", () => {
+          const name = $("#joinName").value.trim();
+          const code = $("#joinCode").value.trim().toUpperCase();
+          if (!name) { $("#joinName").focus(); showNotice("Avval ismingizni kiriting."); return; }
+          if (code !== $("#roomCode").textContent) { $("#joinCode").focus(); showNotice("Xona kodi topilmadi. Kodni tekshirib ko'ring."); return; }
+          if (players.length >= 8) { closeModal(); showNotice("Xona to'lib bo'ldi."); return; }
+          const available = avatarPool.find((candidate) => !players.some((player) => player.name.toLowerCase() === candidate.name.toLowerCase()));
+          players.push({ ...(available || avatarPool[(players.length + 2) % avatarPool.length]), name, host: false });
+          renderPlayers();
+          closeModal();
+          showNotice(`${name} davraga qo'shildi! 🎉`);
+        });
+      }
+
+      function createRoom() {
+        const code = `LOVE-${Math.floor(100 + Math.random() * 900)}`;
+        $("#roomCode").textContent = code;
+        players = [{ ...avatarPool[0], host: true }];
+        selectedPlayer = null;
+        round = 1;
+        $("#roundLabel").textContent = "1-raund";
+        $("#turnAvatar").textContent = "💚";
+        $("#turnName").textContent = "Hali aylantirilmadi";
+        $("#turnCard").classList.remove("active");
+        renderPlayers();
+        closeModal();
+        showNotice(`Yangi xona tayyor! Taklif kodi: ${code}`);
+      }
+
+      function openRoomActions() {
+        openModal("Xona boshqaruvi", `
+          <p class="modal-copy">Do'stlaringiz bilan o'ynash uchun xona yarating yoki mavjud xonaga qo'shiling.</p>
+          <button class="primary" id="createRoomButton">＋ &nbsp; Yangi xona yaratish</button>
+          <button class="secondary" id="joinRoomButton" style="width:100%;margin-top:9px">↗ &nbsp; Xonaga qo'shilish</button>`);
+        $("#createRoomButton").addEventListener("click", createRoom);
+        $("#joinRoomButton").addEventListener("click", openJoinModal);
+      }
+
+      function spin() {
+        if (spinning) return;
+        if (players.length < 2) { showNotice("Aylantirish uchun yana bir o'yinchi kerak!"); openJoinModal(); return; }
+        spinning = true;
+        spinButton.disabled = true;
+        spinButton.innerHTML = "<span>⟳</span>Aylanmoqda…";
+        bottle.style.transition = "none";
+        bottle.style.transform = "rotate(-16deg)";
+        void bottle.offsetWidth;
+        bottle.style.transition = "";
+        const winner = Math.floor(Math.random() * players.length);
+        const rotation = 360 * (5 + Math.floor(Math.random() * 4)) + (360 / players.length) * winner - 16;
+        bottle.style.transform = `rotate(${rotation}deg)`;
+        setTimeout(() => {
+          selectedPlayer = winner;
+          const chosen = players[winner];
+          $("#turnAvatar").textContent = chosen.emoji;
+          $("#turnName").textContent = chosen.name;
+          $("#turnCard").classList.add("active");
+          round += 1;
+          $("#roundLabel").textContent = `${round}-raund`;
+          renderPlayers();
+          spinButton.disabled = false;
+          spinButton.innerHTML = "<span>⟳</span>Yana aylantirish";
+          spinning = false;
+          showNotice(`Shisha ${chosen.name}ni tanladi! 💚`);
+          if (soundOn) {
+            if (telegram?.HapticFeedback) telegram.HapticFeedback.notificationOccurred("success");
+            else if ("vibrate" in navigator) navigator.vibrate([35, 30, 55]);
+          }
+        }, 4100);
+      }
+
+      function showQuestion() {
+        if (players.length < 2) { showNotice("Avval davraga do'stlaringizni qo'shing."); openJoinModal(); return; }
+        const [icon, text, type] = questions[Math.floor(Math.random() * questions.length)];
+        const target = selectedPlayer === null ? null : players[selectedPlayer];
+        openModal(target ? `${target.name} uchun` : "Davrada savol vaqti!", `
+          <p class="modal-copy">Rostini ayt yoki topshiriqni bajar — o'yin yanada qiziq bo'ladi!</p>
+          <div class="question-card"><div class="question-icon">${icon}</div><div class="question-text">${text}</div><div class="question-type">${type}</div></div>
+          <button class="primary" id="nextQuestion">Yana bir savol ↻</button>`);
+        $("#nextQuestion").addEventListener("click", showQuestion);
+      }
+
+      function showGifts() {
+        openModal("Yurak sovg'alar", `
+          <p class="modal-copy">Yoqtirgan o'yinchingizga virtual sovg'a yuboring 💚</p>
+          <label class="field-label" for="giftTarget">Kimga yuboramiz?</label>
+          <select class="field" id="giftTarget">${playerSelectOptions()}</select>
+          <div class="gift-list">${gifts.map((gift, index) => `<button class="gift-item" data-gift="${index}"><span class="gift-emoji">${gift.emoji}</span><span class="gift-name">${gift.name}</span><span class="gift-cost">${gift.cost}</span></button>`).join("")}</div>`);
+        modalBody.querySelectorAll("[data-gift]").forEach((button) => {
+          button.addEventListener("click", () => {
+            const gift = gifts[Number(button.dataset.gift)];
+            const target = players[Number($("#giftTarget").value)];
+            closeModal();
+            showNotice(`${gift.emoji} ${target.name}ga ${gift.name} yuborildi!`);
+          });
+        });
+      }
+
+      $("#spinButton").addEventListener("click", spin);
+      startButton.addEventListener("click", startGame);
+      if (telegram?.MainButton) {
+        telegram.MainButton.setText("O'yinni boshlash");
+        telegram.MainButton.onClick(startGame);
+        telegram.MainButton.show();
+      }
+      telegram?.BackButton?.onClick(handleTelegramBack);
+      $("#questionButton").addEventListener("click", showQuestion);
+      $("#giftButton").addEventListener("click", showGifts);
+      $("#roomsButton").addEventListener("click", openRoomActions);
+      $("#shareButton").addEventListener("click", async () => {
+        const text = `Spin Love o'yiniga qo'shiling! Xona kodi: ${$("#roomCode").textContent}`;
+        try {
+          if (telegram?.openTelegramLink) {
+            telegram.openTelegramLink(`https://t.me/share/url?text=${encodeURIComponent(text)}`);
+          } else if (navigator.share) await navigator.share({ title: "Spin Love", text });
+          else if (navigator.clipboard) { await navigator.clipboard.writeText(text); showNotice("Taklif matni nusxalandi! Do'stlaringizga yuboring."); }
+          else showNotice(text);
+        } catch (error) {
+          if (error.name !== "AbortError") showNotice("Taklifni ulashib bo'lmadi. Xona kodini nusxalang.");
+        }
+      });
+      $("#soundButton").addEventListener("click", () => {
+        soundOn = !soundOn;
+        $("#soundButton").textContent = soundOn ? "♫" : "♩";
+        $("#soundButton").setAttribute("aria-label", soundOn ? "Tebranishni o'chirish" : "Tebranishni yoqish");
+        showNotice(soundOn ? "Tebranish yoqildi." : "Tebranish o'chirildi.");
+      });
+      $("#closeModal").addEventListener("click", closeModal);
+      overlay.addEventListener("click", (event) => { if (event.target === overlay) closeModal(); });
+      document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeModal(); });
+
+      renderPlayers();
+    })();
+  </script>
+</body>
+</html>
