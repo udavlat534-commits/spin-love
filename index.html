@@ -832,5 +832,63 @@
       renderPlayers();
     })();
   </script>
+<!-- SPIN LOVE HAMYON -->
+<style>
+#sl-wallet {
+  background: #183b2b;
+  border: 1px solid #c6a64b;
+  border-radius: 16px;
+  padding: 15px;
+  margin: 15px;
+  color: white;
+  text-align: center;
+}
+#sl-bonus {
+  background: #d6b44c;
+  color: #172016;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 20px;
+  font-weight: bold;
+}
+</style>
+
+<div id="sl-wallet">
+  <h3>💚 SPIN LOVE HAMYON</h3>
+  <p>💰 BON: <span id="sl-bon">100</span></p>
+  <p>💎 Kristal: <span id="sl-crystal">5</span></p>
+  <button id="sl-bonus">🎁 Kunlik bonus</button>
+</div>
+
+<script>
+(function () {
+  let bon = Number(localStorage.getItem("sl_bon") || 100);
+  let crystal = Number(localStorage.getItem("sl_crystal") || 5);
+
+  function updateWallet() {
+    document.getElementById("sl-bon").textContent = bon;
+    document.getElementById("sl-crystal").textContent = crystal;
+    localStorage.setItem("sl_bon", bon);
+    localStorage.setItem("sl_crystal", crystal);
+  }
+
+  document.getElementById("sl-bonus").onclick = function () {
+    let today = new Date().toDateString();
+
+    if (localStorage.getItem("sl_bonus_day") === today) {
+      alert("Bugungi bonusni olib bo‘lgansiz!");
+      return;
+    }
+
+    bon += 50;
+    localStorage.setItem("sl_bonus_day", today);
+    updateWallet();
+    alert("Tabriklaymiz! 50 BON oldingiz!");
+  };
+
+  updateWallet();
+})();
+</script>
+
 </body>
 </html>
