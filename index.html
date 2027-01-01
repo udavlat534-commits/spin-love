@@ -3,114 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101812">
+<meta name="theme-color" content="#b96a1d">
 <title>Spin Love — Shisha aylantir!</title>
 <style>
-:root{--bg:#101812;--panel:#1a2b20;--panel2:#22382a;--gold:#d8b85a;--cream:#f7edcf;--muted:#b9c5b9;--pink:#e88cae;--line:#45604b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#31523a 0,#101812 55%);color:var(--cream);font:15px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
-button,input{font:inherit}button{border:0;border-radius:12px;padding:11px 14px;background:var(--gold);color:#172016;font-weight:800;cursor:pointer}button.secondary{background:#304936;color:var(--cream);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
-header{position:sticky;top:0;z-index:5;background:#101812ed;border-bottom:1px solid #344a38;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.brand{font-weight:900;letter-spacing:.4px}.brand span{color:var(--gold)}.wallet-mini{font-size:12px;color:var(--muted);text-align:right}.wallet-mini b{color:var(--cream)}
-main{max-width:760px;margin:auto;padding:16px 14px 90px}.hero{text-align:center;padding:20px 12px 14px}.hero h1{margin:0;font-size:27px}.hero p{margin:7px 0;color:var(--muted)}
-.panel{background:linear-gradient(145deg,#203729,#17271d);border:1px solid var(--line);border-radius:18px;padding:15px;margin:12px 0;box-shadow:0 10px 28px #0003}
-.panel h2{font-size:18px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:#102016;border:1px solid #38533e;border-radius:13px;padding:12px}.stat b{display:block;font-size:20px;margin-top:4px}.pill{display:inline-block;background:#304936;border:1px solid #547057;border-radius:99px;padding:4px 9px;font-size:12px}
-.tabletop{height:250px;position:relative;margin:12px auto 2px;max-width:430px;border-radius:50%;background:radial-gradient(ellipse,#28543a 0,#173a29 55%,#10251a 72%);border:8px solid #9a773c;box-shadow:inset 0 0 0 5px #d4b35d,0 12px 22px #0005}
-.center-bottle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-35deg);font-size:48px;filter:drop-shadow(0 5px 4px #0008)}
-.seat{position:absolute;width:92px;text-align:center;transform:translate(-50%,-50%)}.seat .avatar{width:43px;height:43px;margin:auto auto 4px;border-radius:50%;display:grid;place-items:center;background:#314b37;border:2px solid var(--gold);font-size:22px}.seat small{display:block;color:var(--muted);font-size:11px}.seat:nth-child(1){left:50%;top:-2%}.seat:nth-child(2){left:99%;top:50%}.seat:nth-child(3){left:50%;top:102%}.seat:nth-child(4){left:1%;top:50%}
-.profile{display:flex;align-items:center;gap:12px}.avatar-big{width:54px;height:54px;border-radius:50%;background:#38563d;border:2px solid var(--gold);display:grid;place-items:center;font-size:27px}.profile-info{min-width:0}.profile-info strong{display:block}.profile-info small{color:var(--muted)}
-.actions{display:flex;gap:8px;flex-wrap:wrap}.gift-list,.wing-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.gift,.wing{background:#102016;border:1px solid #3a5540;border-radius:12px;padding:9px 5px;text-align:center}.gift .emoji,.wing .emoji{font-size:25px;display:block}.gift small,.wing small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
-input{width:100%;background:#0e1b13;color:var(--cream);border:1px solid #506b55;border-radius:11px;padding:11px;margin:6px 0 10px;outline:none}label{font-size:13px;color:var(--muted)}
-.notice{font-size:12px;color:#e5d6a5;background:#332d19;border:1px solid #6b5b2d;padding:10px;border-radius:11px;margin-top:10px}
-.nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:#101812f5;border-top:1px solid #344a38;display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
-.nav button{background:transparent;color:var(--muted);padding:7px 5px;font-size:11px;flex:1}.nav button.active{color:var(--gold)}
-.section{display:none}.section.active{display:block}
-.modal-back{display:none;position:fixed;inset:0;background:#000a;z-index:10;align-items:center;justify-content:center;padding:20px}.modal-back.show{display:flex}.modal{max-width:420px;width:100%;background:#1b2e21;border:1px solid var(--gold);border-radius:18px;padding:18px}
-@media(min-width:600px){main{padding-top:22px}.gift-list,.wing-list{grid-template-columns:repeat(6,minmax(0,1fr))}}
+:root{--wood:#c87925;--wood2:#f2a43e;--green:#319b19;--ink:#153d4a;--cream:#fff9e8;--gold:#f6c64d}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#eaf5f8;color:var(--ink)}
+button{font:inherit;cursor:pointer;border:0}.app{max-width:760px;margin:auto;min-height:100dvh;background:#eaf5f8;overflow:hidden;position:relative}
+.top{height:55px;background:#f7f7f7;display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:#777;font-size:14px}
+.giftbar{height:62px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:8px 16px;box-shadow:0 2px 8px #0001}
+.send{color:#9b9b9b;font-size:14px}.send b{display:block;font-family:Georgia;font-style:italic;font-size:19px}.plus{background:#79c52b;color:white;border-radius:50%;width:42px;height:42px;font-size:28px}
+.board{height:min(68vh,650px);min-height:470px;position:relative;overflow:hidden;background-color:#d98229;background-image:radial-gradient(ellipse at 50% 30%,#ffbd58 0,#e89537 48%,#b9671d 100%);border-top:4px solid #a95d1d;border-bottom:4px solid #b7c5c8}
+.board:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 42px,#9a501b20 43px,#fff1 46px,transparent 48px);pointer-events:none}
+.woodgrain{position:absolute;inset:0;opacity:.25;background:repeating-radial-gradient(ellipse at 20% 30%,transparent 0 35px,#8c4d1b 37px,transparent 40px 80px)}
+.stats{position:absolute;z-index:2;top:12px;left:12px;color:#fff;text-shadow:1px 2px 2px #333;font-weight:800;line-height:1.7;font-size:18px}
+.toolbar{position:absolute;z-index:3;top:12px;right:10px;display:flex;gap:7px}.tool{width:42px;height:42px;border-radius:50%;background:#ffce83d9;color:#fff;font-size:21px;box-shadow:0 2px 4px #8c4d1b55}
+.tableid{position:absolute;right:10px;top:59px;background:#fff;border-radius:12px;padding:2px 9px;font-size:12px;font-weight:700}
+.player{position:absolute;z-index:2;width:112px;text-align:center;color:#fff;font-size:13px;font-weight:800;text-shadow:1px 2px 2px #222}
+.avatar{height:112px;border:5px ridge #e5bd54;border-radius:18px;background:linear-gradient(145deg,#183b45,#71858b);display:grid;place-items:center;font-size:52px;box-shadow:0 3px 8px #62320d88}
+.avatar.pink{border-color:#ed8eaa;background:linear-gradient(145deg,#253a4c,#8d5571)}.avatar.blue{border-color:#8bc7dc}.avatar.gold{border-color:#f4d15e}
+.player small{display:block;margin-top:4px;color:#ffe26b}.p1{top:100px;left:7%}.p2{top:92px;right:7%}.p3{bottom:26px;left:8%}.p4{bottom:26px;right:8%}
+.bottle{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%) rotate(18deg);font-size:104px;filter:drop-shadow(5px 9px 5px #62320b88);transition:transform 3s cubic-bezier(.12,.72,.15,1)}
+.spinmsg{position:absolute;z-index:5;left:50%;top:67%;transform:translateX(-50%);background:#0005;color:white;border-radius:12px;padding:5px 12px;font-weight:700;white-space:nowrap}
+.chat{height:220px;overflow:auto;padding:10px 12px;background:#eaf5f8;border-bottom:1px solid #c8dadd}
+.msg{background:#eaffd7;border:2px solid #b5d978;border-radius:15px;padding:6px 10px;margin:6px 0;width:max-content;max-width:95%;font-size:14px;color:#31545a}.msg b{color:#d99b00}
+.composer{height:62px;display:flex;align-items:center;gap:10px;padding:8px 14px;background:#fafafa}.composer input{flex:1;border:0;background:transparent;outline:0;font-size:18px;min-width:0}.sendmsg{background:#78bd35;color:white;border-radius:12px;padding:9px 14px}
+.panel{background:#f8f8f8;padding:12px 14px 22px}.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:12px}.tab{min-width:75px;flex:1;background:#e7e7e7;border-radius:16px;padding:10px 4px;font-size:22px}.tab.active{background:#77c72b}
+.gifts{display:grid;grid-template-columns:repeat(5,1fr);gap:12px 6px}.gift{background:#fff;border-radius:13px;min-height:94px;padding:7px 2px;text-align:center;box-shadow:0 1px 3px #0001}.gift .emoji{font-size:34px;display:block}.gift b{color:#ef4b18;font-size:14px}
+.modalshade{display:none;position:fixed;inset:0;background:#0007;z-index:20;align-items:center;justify-content:center;padding:16px}.modalshade.open{display:flex}.modal{position:relative;width:min(100%,620px);max-height:88dvh;overflow:auto;background:#fff;border-radius:28px;padding:20px 18px 24px;box-shadow:0 12px 45px #0005}.close{position:sticky;float:right;top:0;margin:-9px -7px 0 8px;background:#fff;color:#d10c45;border-radius:50%;width:44px;height:44px;font-size:29px;box-shadow:0 3px 12px #0002;z-index:2}.modal h2{text-align:center;margin:4px 0 16px;font-size:24px}.shop{background:linear-gradient(145deg,#ff6473,#ffb7b8);color:#163d4b}.shop h2{color:#fff}.seller{background:#fff8e7;border-radius:22px;padding:13px;margin:12px 0;display:flex;align-items:center;justify-content:space-between;gap:8px}.green{background:#279b10;color:#fff;border-radius:14px;padding:11px 16px;font-weight:800}.shopgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.shopitem{background:#fff;border-radius:17px;padding:12px 5px;text-align:center;font-weight:800}.shopitem .emoji{font-size:43px;display:block}.bluebtn{background:#087bc9;color:white;border-radius:12px;padding:8px 12px;margin-top:7px}.seg{display:flex;background:#e4f0f3;border-radius:18px;padding:5px;margin:12px 0}.seg button{flex:1;padding:12px 4px;border-radius:14px;background:transparent;color:#52717b;font-weight:700}.seg button.active{background:white;box-shadow:0 2px 6px #0002}.rankpodium{display:flex;align-items:end;justify-content:center;gap:8px;margin:20px 0}.pod{flex:1;text-align:center}.cup{font-size:42px}.bar{padding:12px 3px;border-radius:15px 15px 5px 5px;color:white;font-weight:900;font-size:24px}.one{background:#ffc51d;height:82px}.two{background:#9baebd;height:62px}.three{background:#e99a53;height:48px}.rankrow{display:flex;align-items:center;gap:9px;padding:12px 4px;border-bottom:1px solid #dce5e7}.rankrow strong{font-size:18px}.rankrow span{flex:1}.settingrow{display:flex;align-items:center;gap:12px;padding:11px 2px;font-size:17px;color:#333}.settingrow .ico{width:30px;font-size:22px}.settingrow input[type=range]{width:110px;margin-left:auto}.switch{margin-left:auto;accent-color:#e60046;width:44px;height:24px}.muted{color:#76909a;font-size:14px;text-align:center}.toast{position:fixed;z-index:50;bottom:85px;left:50%;transform:translateX(-50%);background:#183d47;color:#fff;padding:10px 16px;border-radius:20px;display:none}
+@media(max-width:420px){.player{width:94px;font-size:12px}.avatar{height:94px}.p1{left:4%}.p2{right:4%}.gifts{gap:8px 4px}.gift .emoji{font-size:29px}.modal{padding:17px 13px 20px}.toolbar{gap:4px}.tool{width:37px;height:37px}}
 </style>
 </head>
 <body>
-<header><div class="brand">💚 SPIN <span>LOVE</span></div><div class="wallet-mini">💎 <b id="topDiamonds">5 000</b> &nbsp; 🪙 <b id="topBon">0</b></div></header>
-<main>
-<div class="hero"><h1>Spin Love 🥂</h1><p>Shisha aylantir — do‘stlaring bilan o‘yna!</p><span class="pill">Botlarsiz • Haqiqiy o‘yinchilar</span></div>
-
-<section id="home" class="section active">
-<div class="panel">
- <div class="row"><h2>🪑 O‘yin stoli</h2><span class="pill" id="seatCount">0 / 4 o‘yinchi</span></div>
- <div class="tabletop">
-  <div class="center-bottle">🍾</div>
-  <div class="seat"><div class="avatar">＋</div><strong>Bo‘sh joy</strong><small>O‘yinchi kutilmoqda</small></div>
-  <div class="seat"><div class="avatar">＋</div><strong>Bo‘sh joy</strong><small>O‘yinchi kutilmoqda</small></div>
-  <div class="seat"><div class="avatar">＋</div><strong>Bo‘sh joy</strong><small>O‘yinchi kutilmoqda</small></div>
-  <div class="seat"><div class="avatar">＋</div><strong>Bo‘sh joy</strong><small>O‘yinchi kutilmoqda</small></div>
- </div>
- <p class="muted" style="text-align:center">Stolga botlar avtomatik qo‘shilmaydi. Haqiqiy o‘yinchilar kirganda joylar to‘ladi.</p>
- <div class="actions"><button id="joinBtn">Stolga qo‘shilish</button><button class="secondary" id="leaveBtn">Stoldan chiqish</button></div>
+<div class="app">
+ <div class="top"><span>01:10　◉ 4°</span><b>● 1 ta qurilma</b><span>4G ▰ 21%</span></div>
+ <div class="giftbar"><div class="send">🎁 Sovg‘a yuborish <b>Lali</b></div><button class="plus" onclick="showToast('Do‘st qo‘shish')">+</button></div>
+ <section class="board">
+  <div class="woodgrain"></div>
+  <div class="stats">❤️ 13194<br>💎 587</div>
+  <div class="toolbar">
+   <button class="tool" onclick="openModal('clan')">🏆</button><button class="tool" onclick="openModal('shop')">⚑</button><button class="tool" onclick="openModal('settings')">⚙</button><button class="tool" onclick="showToast('Stol 9507')">☰</button>
+  </div><div class="tableid">Стол 9507</div>
+  <div class="player p1"><div class="avatar pink">🧑🏻‍🎤</div><small>🌸 Zahro, 18</small></div>
+  <div class="player p2"><div class="avatar gold">🧢</div><small>💠 YAVUZ, 19</small></div>
+  <div class="player p3"><div class="avatar blue">👩🏻</div><small>👑 TUMAN, 22</small></div>
+  <div class="player p4"><div class="avatar">🕶️</div><small>🔥 Xaqon, 25</small></div>
+  <div class="bottle" id="bottle">🍾</div>
+  <div class="spinmsg" id="spinmsg">Shishani aylantiring!</div>
+ </section>
+ <section class="chat" id="chat">
+  <div class="msg"><b>NMN:</b> Салом алайкум!</div><div class="msg"><b>BARATOV:</b> Va alaykum assalom</div><div class="msg"><b>TUMAN:</b> Hammaga omad! ✨</div><div class="msg">🐸 ×2 → 🕶️</div>
+ </section>
+ <div class="composer"><span>🎁</span><input id="message" placeholder="Xabar yozing"><button class="sendmsg" onclick="sendMessage()">➤</button></div>
+ <section class="panel">
+  <div class="tabs"><button class="tab active">🎁</button><button class="tab">🎄</button><button class="tab">⭐</button><button class="tab">💎</button><button class="tab">🎬</button><button class="tab">•••</button></div>
+  <div class="gifts" id="giftlist"></div>
+ </section>
 </div>
-<div class="panel">
- <h2>👤 Mening akkauntim</h2>
- <div class="profile"><div class="avatar-big">🙂</div><div class="profile-info"><strong id="playerName">Mehmon o‘yinchi</strong><small id="playerId">Telegram ID: aniqlanmadi</small><div class="pill" id="role">O‘yinchi</div></div></div>
- <div class="grid" style="margin-top:13px"><div class="stat">💎 Olmos<b id="diamonds">5 000</b></div><div class="stat">🪙 BON<b id="bon">0</b></div></div>
-</div>
-</section>
-
-<section id="daily" class="section">
-<div class="panel"><h2>🎁 Kunlik BON</h2><p>Har kuni maxsus joydan 500 BON olish mumkin.</p><div class="stat">Bugungi mukofot<b>🪙 500 BON</b></div><button id="dailyBtn" style="width:100%;margin-top:12px">Kunlik BON olish</button><p class="muted" id="dailyStatus"></p></div>
-</section>
-
-<section id="gifts" class="section">
-<div class="panel"><h2>🎁 Sovg‘alar</h2><p class="muted">Har bir sovg‘a 1 BON turadi. Sovg‘a yuborish uchun sherigingizni tanlang.</p>
-<label>Sherikning Telegram ID raqami</label><input id="giftTarget" placeholder="Masalan: 123456789" inputmode="numeric">
-<div class="gift-list" id="giftList"></div><div class="notice">Hozirgi ko‘rinish sinov rejimi: sovg‘a haqiqiy boshqa akkauntga yetib borishi uchun umumiy server kerak.</div></div>
-</section>
-
-<section id="wings" class="section">
-<div class="panel"><h2>🪽 Qanotlar do‘koni</h2><p class="muted">Olmosga sotib olinadigan, hayvonlar uslubidagi qanotlar.</p><div class="wing-list" id="wingList"></div><p class="muted" id="ownedWings">Sotib olingan qanotlar: yo‘q</p></div>
-</section>
-
-<section id="clans" class="section">
-<div class="panel"><h2>🏆 Klanlar</h2><p>Klan ochish narxi: <b>💎 2 000 olmos</b>.</p><label>Klan nomi</label><input id="clanName" maxlength="24" placeholder="Klan nomini yozing"><button id="createClan">Klan ochish</button><div id="clanInfo" class="notice">Hozircha klan ochilmagan.</div><p class="muted">Klan ochgan o‘yinchi — sardor. Keyin qo‘shilganlar — a’zo.</p><div class="notice">Klanlararo musobaqa va barcha o‘yinchilarga ko‘rinadigan a’zolik uchun serverli tizim kerak bo‘ladi.</div></div>
-</section>
-
-<section id="music" class="section">
-<div class="panel"><h2>🎵 YouTube musiqa</h2><p class="muted">YouTube havolasini kiriting. Musiqa alohida oynada ochiladi.</p><label>YouTube havolasi</label><input id="ytUrl" placeholder="https://www.youtube.com/watch?v=..."><button id="playMusic">Musiqani ochish</button><div id="ytFrame" style="margin-top:12px"></div><p class="muted">YouTube ayrim videolarda tashqi ijroni cheklashi mumkin.</p></div>
-</section>
-<div class="notice">Eslatma: bu — ishlaydigan ko‘rinish prototipi. Hozircha balans, sovg‘a va klan ma’lumotlari shu qurilmada saqlanadi. Haqiqiy ko‘p o‘yinchili o‘yin, xavfsiz valyuta va klan musobaqalari uchun backend/server hamda Telegram bot bilan ulash zarur.</div>
-</main>
-<nav class="nav">
-<button class="active" data-tab="home">🏠<br>Bosh sahifa</button><button data-tab="daily">🎁<br>BON</button><button data-tab="gifts">💌<br>Sovg‘a</button><button data-tab="wings">🪽<br>Qanot</button><button data-tab="clans">🏆<br>Klan</button><button data-tab="music">🎵<br>Musiqa</button>
-</nav>
-<div class="modal-back" id="modal"><div class="modal"><h2 id="modalTitle">Xabar</h2><p id="modalText"></p><button id="modalClose">Yopish</button></div></div>
+<div class="modalshade" id="modalshade" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
 <script>
-const $=id=>document.getElementById(id);
-const gifts=['🍬','🎂','🥃','🍵','🍺','🚗','🏍️','⛴️','🗽','🎈','🧨','⚽','🎷','🎺','🥁','🪇','🎤','🪡','🎧','📲','📱','🧸','⚔️','📿','🚬','🍅','🌼','🏵️','💮','🌹','⛄','☃️','❄️','🩷','🤍','❤️','🌟','⭐'];
-const wings=[['🦋','Kapalak',1200],['🦅','Burgut',1800],['🦚','Tovus',2200],['🦇','Ko‘rshapalak',1600],['🐉','Ajdarho',3000],['🪽','Farishta',2500],['🔥','Olov',2800],['🦉','Boyqush',1900],['🦜','To‘tiqush',1700],['🦢','Oqqush',2100],['🦋','Neon kapalak',2600],['🐲','Afsonaviy ajdarho',4000]];
-const today=()=>new Date().toLocaleDateString('en-CA');
-let state=JSON.parse(localStorage.getItem('spinLoveDemo')||'null')||{diamonds:5000,bon:0,lastDaily:'',joined:false,clan:null,owned:[],giftsSent:0};
-function save(){localStorage.setItem('spinLoveDemo',JSON.stringify(state));render()}
-function fmt(n){return Number(n).toLocaleString('en-US').replace(/,/g,' ')}
-function msg(t,m){$('modalTitle').textContent=t;$('modalText').textContent=m;$('modal').classList.add('show')}
-function render(){
- $('diamonds').textContent=fmt(state.diamonds);$('bon').textContent=fmt(state.bon);$('topDiamonds').textContent=fmt(state.diamonds);$('topBon').textContent=fmt(state.bon);
- $('seatCount').textContent=(state.joined?1:0)+' / 4 o‘yinchi';
- const seats=document.querySelectorAll('.seat');if(state.joined){seats[0].innerHTML='<div class="avatar">🙂</div><strong>Sen</strong><small>Haqiqiy o‘yinchi</small>'}
- $('joinBtn').disabled=state.joined;$('leaveBtn').disabled=!state.joined;
- $('dailyBtn').disabled=state.lastDaily===today();$('dailyStatus').textContent=state.lastDaily===today()?'Bugungi 500 BON olindi. Ertaga yana kel!':'Bugungi BON hali olinmagan.';
- $('clanInfo').textContent=state.clan?`🏰 ${state.clan} — Sardor: sen`:'Hozircha klan ochilmagan.';
- $('ownedWings').textContent='Sotib olingan qanotlar: '+(state.owned.length?state.owned.join(', '):'yo‘q');
-}
-$('joinBtn').onclick=()=>{state.joined=true;save();msg('Stolga qo‘shilding','Bu sinov ko‘rinishida faqat shu qurilmadagi o‘yinchi aks etadi.')};
-$('leaveBtn').onclick=()=>{state.joined=false;save()};
-$('dailyBtn').onclick=()=>{if(state.lastDaily===today())return;state.bon+=500;state.lastDaily=today();save();msg('Tabriklaymiz!','Hisobingga 500 BON qo‘shildi.')};
-$('createClan').onclick=()=>{let n=$('clanName').value.trim();if(!n)return msg('Klan nomi kerak','Avval klan nomini yoz.');if(state.clan)return msg('Klan mavjud','Sen allaqachon klan sardorisan.');if(state.diamonds<2000)return msg('Olmos yetarli emas','Klan ochish uchun 2 000 olmos kerak.');state.diamonds-=2000;state.clan=n;save();msg('Klan ochildi!','Sen “'+n+'” klanining sardorisan.')};
-$('giftList').innerHTML=gifts.map((g,i)=>`<button class="gift" data-gift="${i}" style="background:#102016;color:var(--cream)"><span class="emoji">${g}</span><small>1 BON</small></button>`).join('');
-document.querySelectorAll('[data-gift]').forEach(b=>b.onclick=()=>{if(!state.joined)return msg('Avval stolga kir','Sovg‘a yuborishdan oldin stolga qo‘shil.');if(!$('giftTarget').value.trim())return msg('Sherikni tanla','Sherigingning Telegram ID raqamini yoz.');if(state.bon<1)return msg('BON yetarli emas','Sovg‘a yuborish uchun 1 BON kerak.');state.bon--;state.giftsSent++;save();msg('Sovg‘a tanlandi',`Sovg‘a ${b.querySelector('.emoji').textContent} sinov rejimida tanlandi. Boshqa o‘yinchiga yetkazish server ulanishini talab qiladi.`)});
-$('wingList').innerHTML=wings.map((w,i)=>`<div class="wing"><span class="emoji">${w[0]}</span><strong>${w[1]}</strong><small>💎 ${fmt(w[2])}</small><button data-wing="${i}" style="padding:7px 8px;margin-top:7px;font-size:11px">Olish</button></div>`).join('');
-document.querySelectorAll('[data-wing]').forEach(b=>b.onclick=()=>{let w=wings[+b.dataset.wing];if(state.owned.includes(w[1]))return msg('Senda bor','Bu qanot allaqachon olingan.');if(state.diamonds<w[2])return msg('Olmos yetarli emas','Bu qanot uchun olmos yetmaydi.');state.diamonds-=w[2];state.owned.push(w[1]);save();msg('Qanot olindi!',w[1]+' qanoti kolleksiyangga qo‘shildi.')});
-$('playMusic').onclick=()=>{let u=$('ytUrl').value.trim(),id='';try{let x=new URL(u);if(x.hostname.includes('youtu.be'))id=x.pathname.slice(1);else id=x.searchParams.get('v')||x.pathname.split('/').filter(Boolean).pop()}catch(e){}if(!id)return msg('Havola noto‘g‘ri','To‘g‘ri YouTube havolasini kiriting.');if(state.bon<9)return msg('BON yetarli emas','Musiqa qo‘yish uchun 9 BON kerak.');state.bon-=9;save();$('ytFrame').innerHTML=`<iframe width="100%" height="215" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}" title="YouTube music" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="border-radius:12px"></iframe>`;msg('Musiqa ishga tushdi','9 BON hisobingdan yechildi.')};
-$('modalClose').onclick=()=>$('modal').classList.remove('show');$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.remove('show')};
-document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));$(b.dataset.tab).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})});
-try{const u=window.Telegram?.WebApp;u?.ready();if(u?.initDataUnsafe?.user){const p=u.initDataUnsafe.user;$('playerName').textContent=[p.first_name,p.last_name].filter(Boolean).join(' ')||'O‘yinchi';$('playerId').textContent='Telegram ID: '+p.id;if(p.photo_url)$('playerName').title='Telegram akkaunti'}}catch(e){}
-render();
+const gifts=[['🎼',9],['🎵',5],['🦋',10],['👑',3],['💎',3],['👸',3],['💠',3],['💋',1],['💧',1],['🍓',1],['🍅',1],['🐸',2],['🐵',1],['🌹',1],['🍬',1],['🦆',1],['🧸',1],['🐧',1],['💐',1],['🌼',1]];
+const giftlist=document.getElementById('giftlist');
+gifts.forEach(([e,n])=>{let d=document.createElement('button');d.className='gift';d.innerHTML=`<span class="emoji">${e}</span><b>❤️ ${n}</b>`;d.onclick=()=>showToast(`${e} sovg‘asi tanlandi`);giftlist.appendChild(d)});
+function openModal(type){const m=document.getElementById('modal');let body='';
+if(type==='shop'){m.className='modal shop';body=`<h2>Юракча сотиб олиш</h2><h3 style="text-align:center">Ҳисобни тўлдиришда ёрдам</h3><p style="text-align:center">Ҳисобни тўлдириш бўйича саволлар бўлса, ўйин ҳамкорига Telegram орқали ёзинг</p><div class="seller"><div>👤 <b>Bolakay1</b><br><small>@Bolakay1 · BON SELLER</small></div><button class="green" onclick="showToast('Telegram hamkoriga murojaat')">Ёзиш</button></div><div class="seller">⏱️ <b>Фаол ўйинчилар учун</b>　❤️ ҳар куни</div><div class="seller">📣 Канал бонуси　　💬 Гуруҳ бонуси</div><div class="seller">👥 Дўстларни чақиринг　❤️ +4 000</div><div class="shopgrid">${[['🎟️','ПРЕМИУМ ЧИПТА','Батафсил'],['👑','VIP МАҚОМИ','Яна 4 кун'],['❤️','7 500','50 000 UZS'],['🏺','15 000','100 000 UZS'],['🛢️','25 000','150 000 UZS'],['🎁','35 000','200 000 UZS'],['🛒','50 000','250 000 UZS'],['💝','200','Қолди: 2']].map(x=>`<div class="shopitem"><span class="emoji">${x[0]}</span>${x[1]}<br><button class="green" onclick="showToast('Tanlandi: ${x[1]}')">${x[2]}</button></div>`).join('')}</div>`}
+if(type==='clan'){m.className='modal';body=`<h2>Клан</h2><div class="seg"><button class="active">Рейтинг</button><button onclick="showToast('Klan tuzish bo‘limi')">Клан тузиш</button></div><div class="seg"><button class="active">Мавсум</button><button>Бутун вақт</button></div><p class="muted">Мавсум #3 · Мавсум тугашига: <b>9к 22с</b></p><div class="rankpodium"><div class="pod"><div class="cup">🏆</div><b>PX</b><div>631 583</div><div class="bar three">3</div>❤️15 000<br>💎5 000</div><div class="pod"><div class="cup">🏆</div><b>202</b><div>2 759 155</div><div class="bar one">1</div>❤️50 000<br>💎30 000</div><div class="pod"><div class="cup">🏆</div><b>NMN</b><div>1 164 065</div><div class="bar two">2</div>❤️30 000<br>💎15 000</div></div><p class="muted">🎁 Совринни кланнинг мавсумдаги 10 энг яхши ўйинчиси олади</p><input style="width:100%;padding:15px;border:1px solid #b9cbd0;border-radius:14px;font:inherit" placeholder="Ном ёки тег бўйича қидириш">${[['1','🛡️','202','Grizli 202','2 759 155 очко','Ёпиқ'],['2','🐺','NMN','N¹ Namangan','1 164 065 очко','Ариза'],['3','🐺','PX','Mazgi','631 583 очко','Жой йўқ'],['4','🦁','BEK97','QATIGLARIM','183 732 очко','Ариза']].map(r=>`<div class="rankrow"><strong>${r[0]}</strong><span>${r[1]} <b>${r[2]} ${r[3]}</b><br><small>8-дар. · ${r[4]}</small></span><button class="green" onclick="showToast('${r[5]}')">${r[5]}</button></div>`).join('')}`}
+if(type==='settings'){m.className='modal';body=`<h2>Созламалар</h2>${[['🔊','Овоз','range'],['🎵','Мусиқа','check'],['🔔','Совға овозлари','check'],['📳','Тебраниш','check'],['🔠','Чат шрифти','range'],['🌐','Тил','lang'],['👥','Дўстларни таклиф қилиш','action'],['📷','Графика: Авто','action'],['🧑‍🤝‍🧑','Дўстларим','action'],['🪪','Профил созламалари','action'],['💬','Биз билан боғланиш','action']].map(a=>`<div class="settingrow"><span class="ico">${a[0]}</span><span>${a[1]}</span>${a[2]==='range'?'<input type="range" min="0" max="100" value="55">':a[2]==='check'?'<input class="switch" type="checkbox" checked>':a[2]==='lang'?'<b style="margin-left:auto;color:#77949c">Ўзбекча</b>': '<span style="margin-left:auto;color:#7aa1aa">›</span>'}</div>`).join('')}<p class="muted">ID рақамингиз: 8926054275</p>`}
+m.innerHTML=`<button class="close" onclick="closeModal()">×</button>${body}`;document.getElementById('modalshade').classList.add('open')}
+function closeModal(){document.getElementById('modalshade').classList.remove('open')}
+function showToast(t){let x=document.getElementById('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',1800)}
+function sendMessage(){let i=document.getElementById('message');if(!i.value.trim())return;let d=document.createElement('div');d.className='msg';d.textContent='Siz: '+i.value;document.getElementById('chat').appendChild(d);i.value='';document.getElementById('chat').scrollTop=99999}
+let angle=0;document.getElementById('bottle').onclick=()=>{angle+=1440+Math.floor(Math.random()*360);document.getElementById('bottle').style.transform=`translate(-50%,-50%) rotate(${angle}deg)`;document.getElementById('spinmsg').textContent='Shisha aylanmoqda…';setTimeout(()=>document.getElementById('spinmsg').textContent='Shisha kimni tanlaydi?',3100)};
+document.querySelectorAll('.tabs .tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs .tab').forEach(x=>x.classList.remove('active'));b.classList.add('active')});
 </script>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
 </body></html>
